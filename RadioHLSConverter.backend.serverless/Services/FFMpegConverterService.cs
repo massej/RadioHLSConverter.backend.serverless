@@ -97,8 +97,9 @@ namespace RadioHLSConverter.backend.serverless.Services
                           // Pipe to memory stream.
                           .FromFileInput(_toFFMpegStream.GetPipeFullPath(_toFFMpegStreamName), false)
                           // Output set format / audio codec.
-                          .OutputToFile(_fromFFMpegStream.GetPipeFullPath(_fromFFMpegStreamName), true, options => options
-                              .OverwriteExisting()
+                          .OutputToFile(_fromFFMpegStream.GetPipeFullPath(_fromFFMpegStreamName),
+                            overwrite: true,
+                            options => options
                               .ForceFormat(_appSettings.Radios[radioId].FFMPEGForceFormat)
                               .WithAudioCodec(_appSettings.Radios[radioId].FFMPEGConverterAudioCodec)
                               .WithCustomArgument(_appSettings.Radios[radioId].FFMPEGCustomArgument))
